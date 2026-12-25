@@ -1,0 +1,89 @@
+{
+    "name": "dashamail/dashamail-laravel",
+    "description": "DashaMail REST API v2 client, mail driver and transactional webhooks for Laravel",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "DashaMail"
+        }
+    ],
+    "homepage": "https://dashamail.ru/api/",
+    "keywords": [
+        "dashamail",
+        "laravel",
+        "email",
+        "mailer",
+        "transactional",
+        "webhooks",
+        "sdk"
+    ],
+    "require": {
+        "ext-ctype": "*",
+        "ext-json": "*",
+        "ext-mbstring": "*",
+        "guzzlehttp/guzzle": "^7.9",
+        "illuminate/bus": "^12.0 || ^13.0",
+        "illuminate/cache": "^12.0 || ^13.0",
+        "illuminate/contracts": "^12.0 || ^13.0",
+        "illuminate/http": "^12.0 || ^13.0",
+        "illuminate/mail": "^12.0 || ^13.0",
+        "illuminate/queue": "^12.0 || ^13.0",
+        "illuminate/routing": "^12.0 || ^13.0",
+        "illuminate/support": "^12.0 || ^13.0",
+        "php": "^8.2",
+        "symfony/mailer": "^7.2 || ^8.0",
+        "symfony/mime": "^7.2 || ^8.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^10.0 || ^11.0",
+        "phpunit/phpunit": "^11.5 || ^12.5 || ^13.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "DashaMail\\Laravel\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "DashaMail\\Laravel\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "DashaMail\\Laravel\\DashaMailServiceProvider"
+            ],
+            "aliases": {
+                "DashaMail": "DashaMail\\Laravel\\Facades\\DashaMail"
+            }
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": false
+    },
+    "scripts": {
+        "test": "phpunit",
+        "test:offline": "phpunit --exclude-group live",
+        "audit:contract": "python3 scripts/generate.py --check"
+    },
+    "archive": {
+        "exclude": [
+            "/.github",
+            "/tests",
+            "/scripts",
+            "/spec",
+            "/phpunit.xml.dist",
+            "/pint.json",
+            "/.gitignore",
+            "/vendor",
+            "/composer.lock",
+            "/.env",
+            "/.env.*",
+            "/.phpunit.cache",
+            "/.phpunit.result.cache",
+            "/*.log"
+        ]
+    }
+}

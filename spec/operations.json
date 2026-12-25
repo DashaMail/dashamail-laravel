@@ -1,0 +1,3364 @@
+{
+  "source": "https://dashamail.ru/api/collections/dashamail-api-v2.openapi.json",
+  "sha256": "7c300f60c62ba1b79742a7c8e32e8177d1d0e6e4fffc5bebc8ff0fb37b0108b7",
+  "version": "2.0.0",
+  "operations": [
+    {
+      "id": "get-lists",
+      "verb": "GET",
+      "path": "/lists",
+      "ids": [],
+      "query": [
+        "state",
+        "limit",
+        "offset",
+        "merge_json"
+      ],
+      "body": [],
+      "required": [],
+      "flags": [
+        "merge_json"
+      ],
+      "switches": [],
+      "summary": "Список адресных баз",
+      "status": 200
+    },
+    {
+      "id": "create-list",
+      "verb": "POST",
+      "path": "/lists",
+      "ids": [],
+      "query": [],
+      "body": [
+        "name",
+        "fields",
+        "company",
+        "abuse_name",
+        "abuse_email",
+        "address",
+        "city",
+        "zip",
+        "country",
+        "phone",
+        "url"
+      ],
+      "required": [
+        "name"
+      ],
+      "flags": [],
+      "switches": [],
+      "summary": "Создать адресную базу",
+      "status": 201
+    },
+    {
+      "id": "get-list",
+      "verb": "GET",
+      "path": "/lists/{list_id}",
+      "ids": [
+        "list_id"
+      ],
+      "query": [
+        "merge_json"
+      ],
+      "body": [],
+      "required": [],
+      "flags": [
+        "merge_json"
+      ],
+      "switches": [],
+      "summary": "Одна адресная база",
+      "status": 200
+    },
+    {
+      "id": "update-list",
+      "verb": "PUT",
+      "path": "/lists/{list_id}",
+      "ids": [
+        "list_id"
+      ],
+      "query": [],
+      "body": [
+        "name",
+        "abuse_email",
+        "abuse_name",
+        "company",
+        "address",
+        "city",
+        "zip",
+        "country",
+        "url",
+        "phone"
+      ],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Изменить адресную базу",
+      "status": 200
+    },
+    {
+      "id": "delete-list",
+      "verb": "DELETE",
+      "path": "/lists/{list_id}",
+      "ids": [
+        "list_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Удалить адресную базу",
+      "status": 204
+    },
+    {
+      "id": "get-members",
+      "verb": "GET",
+      "path": "/lists/{list_id}/members",
+      "ids": [
+        "list_id"
+      ],
+      "query": [
+        "start",
+        "limit",
+        "order",
+        "state",
+        "email",
+        "member_id",
+        "segment_id"
+      ],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Подписчики базы",
+      "status": 200
+    },
+    {
+      "id": "add-member",
+      "verb": "POST",
+      "path": "/lists/{list_id}/members",
+      "ids": [
+        "list_id"
+      ],
+      "query": [],
+      "body": [
+        "email",
+        "merge_1 … merge_N",
+        "merge_0",
+        "update",
+        "update_tags",
+        "send_confirm",
+        "no_check",
+        "state",
+        "gender",
+        "region"
+      ],
+      "required": [
+        "email"
+      ],
+      "flags": [
+        "merge_0",
+        "update",
+        "send_confirm",
+        "no_check"
+      ],
+      "switches": [],
+      "summary": "Добавить подписчика",
+      "status": 201
+    },
+    {
+      "id": "add-members-batch",
+      "verb": "POST",
+      "path": "/lists/{list_id}/members/batch",
+      "ids": [
+        "list_id"
+      ],
+      "query": [],
+      "body": [
+        "batch",
+        "update",
+        "background",
+        "webhook",
+        "no_check",
+        "send_confirm"
+      ],
+      "required": [
+        "batch"
+      ],
+      "flags": [
+        "update",
+        "background",
+        "no_check",
+        "send_confirm"
+      ],
+      "switches": [],
+      "summary": "Добавить подписчиков пакетом",
+      "status": 201
+    },
+    {
+      "id": "import-members",
+      "verb": "POST",
+      "path": "/lists/{list_id}/members/import",
+      "ids": [
+        "list_id"
+      ],
+      "query": [],
+      "body": [
+        "email",
+        "type",
+        "file",
+        "content",
+        "merge_1 … merge_N",
+        "gender",
+        "region",
+        "mode",
+        "update",
+        "send_confirm",
+        "sheet_index",
+        "sheet_name",
+        "webhook"
+      ],
+      "required": [
+        "email",
+        "type"
+      ],
+      "flags": [
+        "update",
+        "send_confirm"
+      ],
+      "switches": [],
+      "summary": "Импортировать подписчиков из файла",
+      "status": 202
+    },
+    {
+      "id": "get-import-result",
+      "verb": "GET",
+      "path": "/lists/{list_id}/members/import",
+      "ids": [
+        "list_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Результат последнего импорта",
+      "status": 200
+    },
+    {
+      "id": "get-import-history",
+      "verb": "GET",
+      "path": "/lists/{list_id}/import-history",
+      "ids": [
+        "list_id"
+      ],
+      "query": [
+        "import_id"
+      ],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "История импортов",
+      "status": 200
+    },
+    {
+      "id": "get-member",
+      "verb": "GET",
+      "path": "/lists/{list_id}/members/{email}",
+      "ids": [
+        "list_id",
+        "email"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Один подписчик",
+      "status": 200
+    },
+    {
+      "id": "update-member",
+      "verb": "PUT",
+      "path": "/lists/{list_id}/members/{email}",
+      "ids": [
+        "list_id",
+        "email"
+      ],
+      "query": [],
+      "body": [
+        "member_id",
+        "merge_1 … merge_N",
+        "update_tags",
+        "state",
+        "gender",
+        "region",
+        "source"
+      ],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Изменить подписчика",
+      "status": 200
+    },
+    {
+      "id": "delete-member",
+      "verb": "DELETE",
+      "path": "/lists/{list_id}/members/{email}",
+      "ids": [
+        "list_id",
+        "email"
+      ],
+      "query": [],
+      "body": [
+        "member_id"
+      ],
+      "required": [
+        "member_id"
+      ],
+      "flags": [],
+      "switches": [],
+      "summary": "Удалить подписчика",
+      "status": 204
+    },
+    {
+      "id": "find-member",
+      "verb": "GET",
+      "path": "/members",
+      "ids": [],
+      "query": [
+        "email"
+      ],
+      "body": [],
+      "required": [
+        "email"
+      ],
+      "flags": [],
+      "switches": [],
+      "summary": "Найти адрес по всему аккаунту",
+      "status": 200
+    },
+    {
+      "id": "unsubscribe-member",
+      "verb": "POST",
+      "path": "/lists/{list_id}/members/{email}/unsubscribe",
+      "ids": [
+        "list_id",
+        "email"
+      ],
+      "query": [],
+      "body": [
+        "member_id",
+        "reason"
+      ],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Отписать подписчика",
+      "status": 200
+    },
+    {
+      "id": "move-member",
+      "verb": "POST",
+      "path": "/lists/{list_id}/members/{email}/move",
+      "ids": [
+        "list_id",
+        "email"
+      ],
+      "query": [],
+      "body": [
+        "to_list_id",
+        "member_id"
+      ],
+      "required": [
+        "to_list_id",
+        "member_id"
+      ],
+      "flags": [],
+      "switches": [],
+      "summary": "Перенести подписчика в другую базу",
+      "status": 200
+    },
+    {
+      "id": "copy-member",
+      "verb": "POST",
+      "path": "/lists/{list_id}/members/{email}/copy",
+      "ids": [
+        "list_id",
+        "email"
+      ],
+      "query": [],
+      "body": [
+        "to_list_id",
+        "member_id"
+      ],
+      "required": [
+        "to_list_id",
+        "member_id"
+      ],
+      "flags": [],
+      "switches": [],
+      "summary": "Скопировать подписчика в другую базу",
+      "status": 200
+    },
+    {
+      "id": "member-activity",
+      "verb": "GET",
+      "path": "/lists/{list_id}/members/{email}/activity",
+      "ids": [
+        "list_id",
+        "email"
+      ],
+      "query": [
+        "filter"
+      ],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "История действий подписчика",
+      "status": 200
+    },
+    {
+      "id": "last-status",
+      "verb": "GET",
+      "path": "/lists/{list_id}/last-status",
+      "ids": [
+        "list_id"
+      ],
+      "query": [
+        "email"
+      ],
+      "body": [],
+      "required": [
+        "email"
+      ],
+      "flags": [],
+      "switches": [],
+      "summary": "Текущий статус адреса",
+      "status": 200
+    },
+    {
+      "id": "check-email",
+      "verb": "GET",
+      "path": "/lists/{list_id}/check-email",
+      "ids": [
+        "list_id"
+      ],
+      "query": [
+        "email"
+      ],
+      "body": [],
+      "required": [
+        "email"
+      ],
+      "flags": [],
+      "switches": [],
+      "summary": "Проверить адрес перед подпиской",
+      "status": 200
+    },
+    {
+      "id": "clean-list",
+      "verb": "POST",
+      "path": "/lists/{list_id}/clean",
+      "ids": [
+        "list_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Очистить базу",
+      "status": 200
+    },
+    {
+      "id": "get-unsubscribed",
+      "verb": "GET",
+      "path": "/lists/{list_id}/unsubscribed",
+      "ids": [
+        "list_id"
+      ],
+      "query": [
+        "start",
+        "limit",
+        "order",
+        "date_start",
+        "date_end",
+        "email"
+      ],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Отписавшиеся",
+      "status": 200
+    },
+    {
+      "id": "get-complaints",
+      "verb": "GET",
+      "path": "/lists/{list_id}/complaints",
+      "ids": [
+        "list_id"
+      ],
+      "query": [
+        "start",
+        "limit",
+        "order"
+      ],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Жалобы на спам",
+      "status": 200
+    },
+    {
+      "id": "add-field",
+      "verb": "POST",
+      "path": "/lists/{list_id}/fields",
+      "ids": [
+        "list_id"
+      ],
+      "query": [],
+      "body": [
+        "type",
+        "var",
+        "title",
+        "choices",
+        "req"
+      ],
+      "required": [
+        "type"
+      ],
+      "flags": [],
+      "switches": [],
+      "summary": "Добавить дополнительное поле",
+      "status": 201
+    },
+    {
+      "id": "update-field",
+      "verb": "PUT",
+      "path": "/lists/{list_id}/fields/{merge_id}",
+      "ids": [
+        "list_id",
+        "merge_id"
+      ],
+      "query": [],
+      "body": [
+        "merge_id",
+        "title",
+        "var",
+        "choices",
+        "req",
+        "default"
+      ],
+      "required": [
+        "merge_id"
+      ],
+      "flags": [],
+      "switches": [],
+      "summary": "Изменить дополнительное поле",
+      "status": 200
+    },
+    {
+      "id": "delete-field",
+      "verb": "DELETE",
+      "path": "/lists/{list_id}/fields/{merge_id}",
+      "ids": [
+        "list_id",
+        "merge_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Удалить дополнительное поле",
+      "status": 204
+    },
+    {
+      "id": "get-segments",
+      "verb": "GET",
+      "path": "/segments",
+      "ids": [],
+      "query": [
+        "list_id",
+        "limit",
+        "start"
+      ],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Список сегментов",
+      "status": 200
+    },
+    {
+      "id": "create-segment",
+      "verb": "POST",
+      "path": "/segments",
+      "ids": [],
+      "query": [],
+      "body": [
+        "list_id",
+        "name",
+        "esegment"
+      ],
+      "required": [
+        "list_id",
+        "name",
+        "esegment"
+      ],
+      "flags": [],
+      "switches": [],
+      "summary": "Создать сегмент",
+      "status": 201
+    },
+    {
+      "id": "get-segment",
+      "verb": "GET",
+      "path": "/segments/{segment_id}",
+      "ids": [
+        "segment_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Один сегмент",
+      "status": 200
+    },
+    {
+      "id": "update-segment",
+      "verb": "PUT",
+      "path": "/segments/{segment_id}",
+      "ids": [
+        "segment_id"
+      ],
+      "query": [],
+      "body": [
+        "name",
+        "esegment"
+      ],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Изменить сегмент",
+      "status": 200
+    },
+    {
+      "id": "delete-segment",
+      "verb": "DELETE",
+      "path": "/segments/{segment_id}",
+      "ids": [
+        "segment_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Удалить сегмент",
+      "status": 200
+    },
+    {
+      "id": "count-segment",
+      "verb": "POST",
+      "path": "/segments/count",
+      "ids": [],
+      "query": [],
+      "body": [
+        "segment_id",
+        "list_id",
+        "esegment"
+      ],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Размер сегмента",
+      "status": 200
+    },
+    {
+      "id": "segment-fields",
+      "verb": "GET",
+      "path": "/segments/fields",
+      "ids": [],
+      "query": [
+        "list_id",
+        "survey_id"
+      ],
+      "body": [],
+      "required": [
+        "list_id"
+      ],
+      "flags": [],
+      "switches": [],
+      "summary": "Справочник условий",
+      "status": 200
+    },
+    {
+      "id": "get-campaigns",
+      "verb": "GET",
+      "path": "/campaigns",
+      "ids": [],
+      "query": [
+        "limit",
+        "offset",
+        "status",
+        "list_id",
+        "folder_id",
+        "start",
+        "end",
+        "external_campaign_id",
+        "workflow",
+        "merge_json",
+        "ab_variants"
+      ],
+      "body": [],
+      "required": [],
+      "flags": [
+        "merge_json",
+        "ab_variants"
+      ],
+      "switches": [],
+      "summary": "Список рассылок",
+      "status": 200
+    },
+    {
+      "id": "create-campaign",
+      "verb": "POST",
+      "path": "/campaigns",
+      "ids": [],
+      "query": [],
+      "body": [
+        "list_id",
+        "subject",
+        "from_email",
+        "from_name",
+        "name",
+        "html",
+        "plain_text",
+        "amp",
+        "track_opens",
+        "track_clicks",
+        "plain_clicks",
+        "esegment",
+        "status",
+        "external_campaign_id",
+        "personalizeToEmail",
+        "to_email",
+        "analytics",
+        "analytics_tag",
+        "analytics_source",
+        "analytics_medium",
+        "analytics_content",
+        "analytics_term",
+        "allow_time_zone",
+        "allow_best_time",
+        "limit",
+        "wait_time",
+        "no_images_add",
+        "dialogs_enabled",
+        "replyto_add",
+        "replyto_email",
+        "replyto_name",
+        "stat_domain",
+        "cloud"
+      ],
+      "required": [
+        "list_id",
+        "subject",
+        "from_email",
+        "from_name"
+      ],
+      "flags": [
+        "allow_time_zone",
+        "allow_best_time",
+        "no_images_add",
+        "cloud"
+      ],
+      "switches": [
+        "dialogs_enabled",
+        "replyto_add"
+      ],
+      "summary": "Создать рассылку",
+      "status": 201
+    },
+    {
+      "id": "get-campaign",
+      "verb": "GET",
+      "path": "/campaigns/{campaign_id}",
+      "ids": [
+        "campaign_id"
+      ],
+      "query": [
+        "merge_json"
+      ],
+      "body": [],
+      "required": [],
+      "flags": [
+        "merge_json"
+      ],
+      "switches": [],
+      "summary": "Одна рассылка",
+      "status": 200
+    },
+    {
+      "id": "update-campaign",
+      "verb": "PUT",
+      "path": "/campaigns/{campaign_id}",
+      "ids": [
+        "campaign_id"
+      ],
+      "query": [],
+      "body": [
+        "status",
+        "delivery_time",
+        "subject",
+        "from_email",
+        "from_name",
+        "name",
+        "list_id",
+        "html",
+        "plain_text",
+        "cloud",
+        "esegment",
+        "track_opens",
+        "track_clicks",
+        "analytics",
+        "analytics_tag",
+        "analytics_source",
+        "analytics_medium",
+        "analytics_content",
+        "analytics_term",
+        "stat_domain",
+        "dialogs_enabled",
+        "replyto_add",
+        "replyto_email",
+        "replyto_name"
+      ],
+      "required": [],
+      "flags": [
+        "cloud"
+      ],
+      "switches": [
+        "dialogs_enabled",
+        "replyto_add"
+      ],
+      "summary": "Изменить и запустить рассылку",
+      "status": 200
+    },
+    {
+      "id": "delete-campaign",
+      "verb": "DELETE",
+      "path": "/campaigns/{campaign_id}",
+      "ids": [
+        "campaign_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Удалить рассылку",
+      "status": 204
+    },
+    {
+      "id": "copy-campaign",
+      "verb": "POST",
+      "path": "/campaigns/{campaign_id}/copy",
+      "ids": [
+        "campaign_id"
+      ],
+      "query": [],
+      "body": [
+        "name",
+        "client_id"
+      ],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Скопировать рассылку",
+      "status": 201
+    },
+    {
+      "id": "pause-campaign",
+      "verb": "POST",
+      "path": "/campaigns/{campaign_id}/pause",
+      "ids": [
+        "campaign_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Поставить отправку на паузу",
+      "status": 200
+    },
+    {
+      "id": "resume-campaign",
+      "verb": "POST",
+      "path": "/campaigns/{campaign_id}/resume",
+      "ids": [
+        "campaign_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Возобновить отправку",
+      "status": 200
+    },
+    {
+      "id": "schedule-campaign",
+      "verb": "POST",
+      "path": "/campaigns/{campaign_id}/schedule",
+      "ids": [
+        "campaign_id"
+      ],
+      "query": [],
+      "body": [
+        "delivery_time",
+        "allow_time_zone",
+        "allow_best_time"
+      ],
+      "required": [
+        "delivery_time"
+      ],
+      "flags": [
+        "allow_time_zone",
+        "allow_best_time"
+      ],
+      "switches": [],
+      "summary": "Запланировать отправку",
+      "status": 200
+    },
+    {
+      "id": "send-campaign",
+      "verb": "POST",
+      "path": "/campaigns/{campaign_id}/send",
+      "ids": [
+        "campaign_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Отправить сейчас",
+      "status": 200
+    },
+    {
+      "id": "unschedule-campaign",
+      "verb": "POST",
+      "path": "/campaigns/{campaign_id}/unschedule",
+      "ids": [
+        "campaign_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Снять с расписания",
+      "status": 200
+    },
+    {
+      "id": "create-ab",
+      "verb": "POST",
+      "path": "/campaigns/{campaign_id}/ab",
+      "ids": [
+        "campaign_id"
+      ],
+      "query": [],
+      "body": [
+        "subject",
+        "from",
+        "html",
+        "time",
+        "part",
+        "winner_by",
+        "wait_hours"
+      ],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Сделать из черновика A/B-тест",
+      "status": 201
+    },
+    {
+      "id": "get-ab",
+      "verb": "GET",
+      "path": "/campaigns/{campaign_id}/ab",
+      "ids": [
+        "campaign_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "A/B-тест рассылки",
+      "status": 200
+    },
+    {
+      "id": "update-ab",
+      "verb": "PUT",
+      "path": "/campaigns/{campaign_id}/ab",
+      "ids": [
+        "campaign_id"
+      ],
+      "query": [],
+      "body": [
+        "subject",
+        "from",
+        "html",
+        "time",
+        "part",
+        "winner_by",
+        "wait_hours"
+      ],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Изменить A/B-тест",
+      "status": 200
+    },
+    {
+      "id": "delete-ab",
+      "verb": "DELETE",
+      "path": "/campaigns/{campaign_id}/ab",
+      "ids": [
+        "campaign_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Разобрать A/B-тест",
+      "status": 200
+    },
+    {
+      "id": "ab-winner",
+      "verb": "POST",
+      "path": "/campaigns/{campaign_id}/ab/winner",
+      "ids": [
+        "campaign_id"
+      ],
+      "query": [],
+      "body": [
+        "variant_id",
+        "delivery_time"
+      ],
+      "required": [
+        "variant_id",
+        "delivery_time"
+      ],
+      "flags": [],
+      "switches": [],
+      "summary": "Выбрать победителя A/B-теста",
+      "status": 200
+    },
+    {
+      "id": "cancel-ab-winner",
+      "verb": "DELETE",
+      "path": "/campaigns/{campaign_id}/ab/winner",
+      "ids": [
+        "campaign_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Отменить выбор победителя",
+      "status": 200
+    },
+    {
+      "id": "test-campaign",
+      "verb": "POST",
+      "path": "/campaigns/{campaign_id}/test",
+      "ids": [
+        "campaign_id"
+      ],
+      "query": [],
+      "body": [
+        "email",
+        "member_email"
+      ],
+      "required": [
+        "email"
+      ],
+      "flags": [],
+      "switches": [],
+      "summary": "Отправить тестовое письмо",
+      "status": 200
+    },
+    {
+      "id": "preview-campaign",
+      "verb": "GET",
+      "path": "/campaigns/{campaign_id}/preview",
+      "ids": [
+        "campaign_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Ссылка на просмотр письма",
+      "status": 200
+    },
+    {
+      "id": "estimate-campaign",
+      "verb": "GET",
+      "path": "/campaigns/{campaign_id}/estimate",
+      "ids": [
+        "campaign_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Сколько писем уйдёт",
+      "status": 200
+    },
+    {
+      "id": "resend-campaign",
+      "verb": "POST",
+      "path": "/campaigns/{campaign_id}/resend",
+      "ids": [
+        "campaign_id"
+      ],
+      "query": [],
+      "body": [
+        "new_subject"
+      ],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Переотправить неоткрывшим",
+      "status": 201
+    },
+    {
+      "id": "get-attachments",
+      "verb": "GET",
+      "path": "/campaigns/{campaign_id}/attachments",
+      "ids": [
+        "campaign_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Вложения рассылки",
+      "status": 200
+    },
+    {
+      "id": "add-attachment",
+      "verb": "POST",
+      "path": "/campaigns/{campaign_id}/attachments",
+      "ids": [
+        "campaign_id"
+      ],
+      "query": [],
+      "body": [
+        "url",
+        "name",
+        "separate_link"
+      ],
+      "required": [
+        "url"
+      ],
+      "flags": [
+        "separate_link"
+      ],
+      "switches": [],
+      "summary": "Приложить файл",
+      "status": 201
+    },
+    {
+      "id": "delete-attachment",
+      "verb": "DELETE",
+      "path": "/campaigns/{campaign_id}/attachments/{id}",
+      "ids": [
+        "campaign_id",
+        "id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Удалить вложение",
+      "status": 204
+    },
+    {
+      "id": "get-folders",
+      "verb": "GET",
+      "path": "/campaigns/folders",
+      "ids": [],
+      "query": [
+        "id",
+        "name"
+      ],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Папки рассылок",
+      "status": 200
+    },
+    {
+      "id": "move-campaign",
+      "verb": "POST",
+      "path": "/campaigns/{campaign_id}/move",
+      "ids": [
+        "campaign_id"
+      ],
+      "query": [],
+      "body": [
+        "folder_id"
+      ],
+      "required": [
+        "folder_id"
+      ],
+      "flags": [],
+      "switches": [],
+      "summary": "Переместить рассылку в папку",
+      "status": 200
+    },
+    {
+      "id": "automation-events",
+      "verb": "GET",
+      "path": "/automations/events",
+      "ids": [],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Справочник событий запуска",
+      "status": 200
+    },
+    {
+      "id": "get-automations",
+      "verb": "GET",
+      "path": "/automations",
+      "ids": [],
+      "query": [
+        "id"
+      ],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Список автоматизаций",
+      "status": 200
+    },
+    {
+      "id": "create-automation",
+      "verb": "POST",
+      "path": "/automations",
+      "ids": [],
+      "query": [],
+      "body": [
+        "list_id",
+        "subject",
+        "from_email",
+        "from_name",
+        "replyto_add",
+        "replyto_email",
+        "replyto_name",
+        "action",
+        "event",
+        "delay_1",
+        "delay_2",
+        "campaigns",
+        "schedule_time",
+        "auto",
+        "html",
+        "plain_text",
+        "name",
+        "esegment",
+        "track_opens",
+        "track_clicks",
+        "analytics",
+        "analytics_tag",
+        "analytics_source",
+        "analytics_medium",
+        "analytics_content",
+        "analytics_term"
+      ],
+      "required": [
+        "list_id",
+        "subject",
+        "from_email",
+        "from_name"
+      ],
+      "flags": [
+        "auto"
+      ],
+      "switches": [
+        "replyto_add"
+      ],
+      "summary": "Создать автоматизацию",
+      "status": 201
+    },
+    {
+      "id": "update-automation",
+      "verb": "PUT",
+      "path": "/automations/{campaign_id}",
+      "ids": [
+        "campaign_id"
+      ],
+      "query": [],
+      "body": [
+        "subject",
+        "from_email",
+        "from_name",
+        "replyto_add",
+        "replyto_email",
+        "replyto_name",
+        "html",
+        "plain_text",
+        "list_id",
+        "action",
+        "delay_1",
+        "delay_2",
+        "campaigns",
+        "analytics",
+        "analytics_tag",
+        "analytics_source",
+        "analytics_medium",
+        "analytics_content",
+        "analytics_term"
+      ],
+      "required": [],
+      "flags": [],
+      "switches": [
+        "replyto_add"
+      ],
+      "summary": "Изменить автоматизацию",
+      "status": 200
+    },
+    {
+      "id": "delete-automation",
+      "verb": "DELETE",
+      "path": "/automations/{campaign_id}",
+      "ids": [
+        "campaign_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Удалить автоматизацию",
+      "status": 204
+    },
+    {
+      "id": "trigger-automation",
+      "verb": "POST",
+      "path": "/automations/{campaign_id}/trigger",
+      "ids": [
+        "campaign_id"
+      ],
+      "query": [],
+      "body": [
+        "email",
+        "member_id",
+        "delay"
+      ],
+      "required": [
+        "email"
+      ],
+      "flags": [],
+      "switches": [],
+      "summary": "Запустить автоматизацию вручную",
+      "status": 200
+    },
+    {
+      "id": "get-workflows",
+      "verb": "GET",
+      "path": "/workflows",
+      "ids": [],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Сценарии конструктора",
+      "status": 200
+    },
+    {
+      "id": "get-workflow",
+      "verb": "GET",
+      "path": "/workflows/{workflow_id}",
+      "ids": [
+        "workflow_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Один сценарий",
+      "status": 200
+    },
+    {
+      "id": "delete-workflow",
+      "verb": "DELETE",
+      "path": "/workflows/{workflow_id}",
+      "ids": [
+        "workflow_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Удалить сценарий",
+      "status": 204
+    },
+    {
+      "id": "copy-automation",
+      "verb": "POST",
+      "path": "/workflows/{workflow_id}/copy",
+      "ids": [
+        "workflow_id"
+      ],
+      "query": [],
+      "body": [
+        "format"
+      ],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Скопировать сценарий",
+      "status": 201
+    },
+    {
+      "id": "get-templates",
+      "verb": "GET",
+      "path": "/templates",
+      "ids": [],
+      "query": [
+        "id",
+        "name"
+      ],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "HTML-шаблоны",
+      "status": 200
+    },
+    {
+      "id": "create-template",
+      "verb": "POST",
+      "path": "/templates",
+      "ids": [],
+      "query": [],
+      "body": [
+        "name",
+        "template",
+        "body",
+        "campaign_id",
+        "cloud"
+      ],
+      "required": [
+        "name",
+        "template",
+        "body"
+      ],
+      "flags": [
+        "cloud"
+      ],
+      "switches": [],
+      "summary": "Сохранить шаблон",
+      "status": 201
+    },
+    {
+      "id": "get-template",
+      "verb": "GET",
+      "path": "/templates/{id}",
+      "ids": [
+        "id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Один HTML-шаблон",
+      "status": 200
+    },
+    {
+      "id": "update-template",
+      "verb": "PUT",
+      "path": "/templates/{id}",
+      "ids": [
+        "id"
+      ],
+      "query": [],
+      "body": [
+        "name",
+        "template",
+        "cloud"
+      ],
+      "required": [],
+      "flags": [
+        "cloud"
+      ],
+      "switches": [],
+      "summary": "Изменить шаблон",
+      "status": 200
+    },
+    {
+      "id": "delete-template",
+      "verb": "DELETE",
+      "path": "/templates/{id}",
+      "ids": [
+        "id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Удалить шаблон",
+      "status": 204
+    },
+    {
+      "id": "get-saved-templates",
+      "verb": "GET",
+      "path": "/templates/saved",
+      "ids": [],
+      "query": [
+        "id",
+        "name"
+      ],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Сохранённые рассылки",
+      "status": 200
+    },
+    {
+      "id": "create-saved-template",
+      "verb": "POST",
+      "path": "/templates/saved",
+      "ids": [],
+      "query": [],
+      "body": [
+        "name",
+        "html",
+        "subject",
+        "plain_text",
+        "folder_id",
+        "cloud"
+      ],
+      "required": [
+        "name",
+        "html"
+      ],
+      "flags": [
+        "cloud"
+      ],
+      "switches": [],
+      "summary": "Создать шаблон в кабинете",
+      "status": 201
+    },
+    {
+      "id": "get-saved-template",
+      "verb": "GET",
+      "path": "/templates/saved/{id}",
+      "ids": [
+        "id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Один шаблон из кабинета",
+      "status": 200
+    },
+    {
+      "id": "update-saved-template",
+      "verb": "PUT",
+      "path": "/templates/saved/{id}",
+      "ids": [
+        "id"
+      ],
+      "query": [],
+      "body": [
+        "name",
+        "subject",
+        "html",
+        "plain_text",
+        "cloud"
+      ],
+      "required": [],
+      "flags": [
+        "cloud"
+      ],
+      "switches": [],
+      "summary": "Изменить шаблон в кабинете",
+      "status": 200
+    },
+    {
+      "id": "report-summary",
+      "verb": "GET",
+      "path": "/reports/{campaign_id}/summary",
+      "ids": [
+        "campaign_id"
+      ],
+      "query": [
+        "fast",
+        "time_start",
+        "time_end",
+        "detailed"
+      ],
+      "body": [],
+      "required": [],
+      "flags": [
+        "fast"
+      ],
+      "switches": [],
+      "summary": "Сводка по рассылке",
+      "status": 200
+    },
+    {
+      "id": "report-timeline",
+      "verb": "GET",
+      "path": "/reports/{campaign_id}/timeline",
+      "ids": [
+        "campaign_id"
+      ],
+      "query": [
+        "granularity",
+        "time_start",
+        "time_end"
+      ],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Динамика по времени",
+      "status": 200
+    },
+    {
+      "id": "report-ab",
+      "verb": "GET",
+      "path": "/reports/{campaign_id}/variants",
+      "ids": [
+        "campaign_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Результаты A/B-теста",
+      "status": 200
+    },
+    {
+      "id": "report-compare",
+      "verb": "POST",
+      "path": "/reports/compare",
+      "ids": [],
+      "query": [],
+      "body": [
+        "periods",
+        "metrics",
+        "granularity",
+        "lists",
+        "campaigns",
+        "with_points",
+        "top",
+        "sort",
+        "min_sent"
+      ],
+      "required": [
+        "periods"
+      ],
+      "flags": [
+        "with_points"
+      ],
+      "switches": [],
+      "summary": "Сравнение периодов",
+      "status": 200
+    },
+    {
+      "id": "report-lists",
+      "verb": "GET",
+      "path": "/reports/{campaign_id}/{metric}",
+      "ids": [
+        "campaign_id",
+        "metric"
+      ],
+      "query": [
+        "start",
+        "limit",
+        "order",
+        "external_campaign_id",
+        "old_reports"
+      ],
+      "body": [],
+      "required": [],
+      "flags": [
+        "old_reports"
+      ],
+      "switches": [],
+      "summary": "Списки получателей по событию",
+      "status": 200
+    },
+    {
+      "id": "report-events",
+      "verb": "GET",
+      "path": "/reports/{campaign_id}/events",
+      "ids": [
+        "campaign_id"
+      ],
+      "query": [
+        "time_start",
+        "time_end",
+        "event_type",
+        "email",
+        "merge",
+        "start",
+        "limit",
+        "order"
+      ],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Лента событий",
+      "status": 200
+    },
+    {
+      "id": "report-clickstat",
+      "verb": "GET",
+      "path": "/reports/{campaign_id}/clickstat",
+      "ids": [
+        "campaign_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Клики по ссылкам",
+      "status": 200
+    },
+    {
+      "id": "report-userclicks",
+      "verb": "GET",
+      "path": "/reports/{campaign_id}/userclicks",
+      "ids": [
+        "campaign_id"
+      ],
+      "query": [
+        "url"
+      ],
+      "body": [],
+      "required": [
+        "url"
+      ],
+      "flags": [],
+      "switches": [],
+      "summary": "Кто кликнул по ссылке",
+      "status": 200
+    },
+    {
+      "id": "report-bouncestat",
+      "verb": "GET",
+      "path": "/reports/{campaign_id}/bouncestat",
+      "ids": [
+        "campaign_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Возвраты по кодам",
+      "status": 200
+    },
+    {
+      "id": "report-domains",
+      "verb": "GET",
+      "path": "/reports/{campaign_id}/domains",
+      "ids": [
+        "campaign_id"
+      ],
+      "query": [
+        "time_start",
+        "time_end",
+        "start",
+        "limit",
+        "order_field",
+        "order_type"
+      ],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Показатели по доменам",
+      "status": 200
+    },
+    {
+      "id": "report-geo",
+      "verb": "GET",
+      "path": "/reports/{campaign_id}/geo",
+      "ids": [
+        "campaign_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "География открытий",
+      "status": 200
+    },
+    {
+      "id": "report-clients",
+      "verb": "GET",
+      "path": "/reports/{campaign_id}/clients",
+      "ids": [
+        "campaign_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Почтовые клиенты и устройства",
+      "status": 200
+    },
+    {
+      "id": "report-codes",
+      "verb": "GET",
+      "path": "/reports/{campaign_id}/codes",
+      "ids": [
+        "campaign_id"
+      ],
+      "query": [
+        "start",
+        "limit",
+        "order"
+      ],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Коды подтверждения",
+      "status": 200
+    },
+    {
+      "id": "send-message",
+      "verb": "POST",
+      "path": "/transactional/messages",
+      "ids": [],
+      "query": [],
+      "body": [
+        "to",
+        "from_email",
+        "message",
+        "from_name",
+        "subject",
+        "plain_text",
+        "message_id",
+        "campaign_id",
+        "cc",
+        "bcc",
+        "headers",
+        "attachments",
+        "inline",
+        "delivery_time",
+        "domain",
+        "stat_domain",
+        "maxdelivertime",
+        "maxattempts",
+        "ignore_delivery_policy",
+        "smarthost",
+        "debug"
+      ],
+      "required": [
+        "to",
+        "from_email",
+        "message"
+      ],
+      "flags": [
+        "ignore_delivery_policy"
+      ],
+      "switches": [],
+      "summary": "Отправить письмо",
+      "status": 201
+    },
+    {
+      "id": "check-message",
+      "verb": "GET",
+      "path": "/transactional/messages/{transaction_id}",
+      "ids": [
+        "transaction_id"
+      ],
+      "query": [
+        "transaction_id"
+      ],
+      "body": [
+        "transaction_id"
+      ],
+      "required": [
+        "transaction_id"
+      ],
+      "flags": [],
+      "switches": [],
+      "summary": "Статус письма",
+      "status": 200
+    },
+    {
+      "id": "get-log",
+      "verb": "GET",
+      "path": "/transactional/log",
+      "ids": [],
+      "query": [
+        "start",
+        "limit",
+        "sort",
+        "message_id",
+        "campaign_id",
+        "event_type",
+        "emails",
+        "from",
+        "to",
+        "url"
+      ],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Журнал отправок",
+      "status": 200
+    },
+    {
+      "id": "get-stats",
+      "verb": "GET",
+      "path": "/transactional/stats",
+      "ids": [],
+      "query": [
+        "period",
+        "start_date",
+        "finish_date",
+        "groupby",
+        "campaign_id",
+        "domain",
+        "start",
+        "limit"
+      ],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Статистика отправок",
+      "status": 200
+    },
+    {
+      "id": "get-balance",
+      "verb": "GET",
+      "path": "/account/balance",
+      "ids": [],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Баланс и лимиты",
+      "status": 200
+    },
+    {
+      "id": "get-senders",
+      "verb": "GET",
+      "path": "/account/senders",
+      "ids": [],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Подтверждённые отправители",
+      "status": 200
+    },
+    {
+      "id": "confirm-sender",
+      "verb": "POST",
+      "path": "/account/senders/confirm",
+      "ids": [],
+      "query": [],
+      "body": [
+        "email",
+        "code"
+      ],
+      "required": [
+        "email",
+        "code"
+      ],
+      "flags": [],
+      "switches": [],
+      "summary": "Отправить письмо подтверждения",
+      "status": 200
+    },
+    {
+      "id": "get-domains",
+      "verb": "GET",
+      "path": "/account/domains",
+      "ids": [],
+      "query": [
+        "domain",
+        "stat_domain"
+      ],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Домены отправки",
+      "status": 200
+    },
+    {
+      "id": "add-domain",
+      "verb": "POST",
+      "path": "/account/domains",
+      "ids": [],
+      "query": [],
+      "body": [
+        "domain",
+        "stat_domain"
+      ],
+      "required": [
+        "domain"
+      ],
+      "flags": [],
+      "switches": [],
+      "summary": "Добавить домен",
+      "status": 201
+    },
+    {
+      "id": "check-domains",
+      "verb": "GET",
+      "path": "/account/domains/check",
+      "ids": [],
+      "query": [
+        "domain",
+        "stat_domain"
+      ],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Проверить DNS доменов",
+      "status": 200
+    },
+    {
+      "id": "delete-domain",
+      "verb": "DELETE",
+      "path": "/account/domains/{domain}",
+      "ids": [
+        "domain"
+      ],
+      "query": [],
+      "body": [
+        "delete_stat_domain"
+      ],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Удалить домен",
+      "status": 204
+    },
+    {
+      "id": "get-webhooks",
+      "verb": "GET",
+      "path": "/account/webhooks",
+      "ids": [],
+      "query": [
+        "event_name"
+      ],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Webhooks массовых рассылок",
+      "status": 200
+    },
+    {
+      "id": "add-webhooks",
+      "verb": "POST",
+      "path": "/account/webhooks",
+      "ids": [],
+      "query": [],
+      "body": [
+        "open",
+        "click",
+        "hard",
+        "spam",
+        "unsub",
+        "subscribe",
+        "confirm",
+        "url",
+        "event"
+      ],
+      "required": [
+        "url",
+        "event"
+      ],
+      "flags": [],
+      "switches": [],
+      "summary": "Настроить webhooks массовых рассылок",
+      "status": 201
+    },
+    {
+      "id": "delete-webhook",
+      "verb": "DELETE",
+      "path": "/account/webhooks/{event_name}",
+      "ids": [
+        "event_name"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Удалить webhook",
+      "status": 204
+    },
+    {
+      "id": "get-tr-webhooks",
+      "verb": "GET",
+      "path": "/account/webhooks/transactional",
+      "ids": [],
+      "query": [
+        "event_name"
+      ],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Webhooks транзакционных писем",
+      "status": 200
+    },
+    {
+      "id": "add-tr-webhooks",
+      "verb": "POST",
+      "path": "/account/webhooks/transactional",
+      "ids": [],
+      "query": [],
+      "body": [
+        "send",
+        "delivered",
+        "dropped",
+        "open",
+        "click",
+        "hard",
+        "spam",
+        "unsub",
+        "url",
+        "event"
+      ],
+      "required": [
+        "url",
+        "event"
+      ],
+      "flags": [],
+      "switches": [],
+      "summary": "Настроить webhooks транзакционных писем",
+      "status": 201
+    },
+    {
+      "id": "delete-tr-webhook",
+      "verb": "DELETE",
+      "path": "/account/webhooks/transactional/{event_name}",
+      "ids": [
+        "event_name"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Удалить webhook транзакционных писем",
+      "status": 204
+    },
+    {
+      "id": "get-dialogs",
+      "verb": "GET",
+      "path": "/dialogs",
+      "ids": [],
+      "query": [
+        "status",
+        "unread_only",
+        "campaign_id",
+        "list_id",
+        "q",
+        "limit",
+        "offset"
+      ],
+      "body": [],
+      "required": [],
+      "flags": [
+        "unread_only"
+      ],
+      "switches": [],
+      "summary": "Список диалогов",
+      "status": 200
+    },
+    {
+      "id": "get-dialog",
+      "verb": "GET",
+      "path": "/dialogs/{dialog_id}",
+      "ids": [
+        "dialog_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Один диалог",
+      "status": 200
+    },
+    {
+      "id": "get-dialog-messages",
+      "verb": "GET",
+      "path": "/dialogs/{dialog_id}/messages",
+      "ids": [
+        "dialog_id"
+      ],
+      "query": [
+        "limit",
+        "offset"
+      ],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Переписка диалога",
+      "status": 200
+    },
+    {
+      "id": "reply-dialog",
+      "verb": "POST",
+      "path": "/dialogs/{dialog_id}/reply",
+      "ids": [
+        "dialog_id"
+      ],
+      "query": [],
+      "body": [
+        "body_text",
+        "body_html",
+        "quote_original"
+      ],
+      "required": [
+        "body_text"
+      ],
+      "flags": [],
+      "switches": [],
+      "summary": "Ответить подписчику",
+      "status": 201
+    },
+    {
+      "id": "read-dialog",
+      "verb": "POST",
+      "path": "/dialogs/{dialog_id}/read",
+      "ids": [
+        "dialog_id"
+      ],
+      "query": [],
+      "body": [
+        "message_id"
+      ],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Пометить прочитанным",
+      "status": 200
+    },
+    {
+      "id": "unread-dialog",
+      "verb": "POST",
+      "path": "/dialogs/{dialog_id}/unread",
+      "ids": [
+        "dialog_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Пометить непрочитанным",
+      "status": 200
+    },
+    {
+      "id": "close-dialog",
+      "verb": "POST",
+      "path": "/dialogs/{dialog_id}/close",
+      "ids": [
+        "dialog_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Закрыть диалог",
+      "status": 200
+    },
+    {
+      "id": "open-dialog",
+      "verb": "POST",
+      "path": "/dialogs/{dialog_id}/open",
+      "ids": [
+        "dialog_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Открыть диалог",
+      "status": 200
+    },
+    {
+      "id": "dialogs-unread-count",
+      "verb": "GET",
+      "path": "/dialogs/unread-count",
+      "ids": [],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Сколько непрочитанного",
+      "status": 200
+    },
+    {
+      "id": "get-dialog-attachment",
+      "verb": "GET",
+      "path": "/dialogs/attachments/{attachment_id}",
+      "ids": [
+        "attachment_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Ссылка на вложение",
+      "status": 200
+    },
+    {
+      "id": "list-domains",
+      "verb": "GET",
+      "path": "/router/domains",
+      "ids": [],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Домены приёма",
+      "status": 200
+    },
+    {
+      "id": "create-domain",
+      "verb": "POST",
+      "path": "/router/domains",
+      "ids": [],
+      "query": [],
+      "body": [
+        "domain"
+      ],
+      "required": [
+        "domain"
+      ],
+      "flags": [],
+      "switches": [],
+      "summary": "Подключить свой домен",
+      "status": 201
+    },
+    {
+      "id": "verify-domain",
+      "verb": "POST",
+      "path": "/router/domains/{domain_id}/verify",
+      "ids": [
+        "domain_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Проверить MX-запись",
+      "status": 200
+    },
+    {
+      "id": "delete-domain-router",
+      "verb": "DELETE",
+      "path": "/router/domains/{domain_id}",
+      "ids": [
+        "domain_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Удалить домен приёма",
+      "status": 204
+    },
+    {
+      "id": "mx-instructions",
+      "verb": "GET",
+      "path": "/router/domains/mx",
+      "ids": [],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Что прописать в DNS",
+      "status": 200
+    },
+    {
+      "id": "list-routes",
+      "verb": "GET",
+      "path": "/router/routes",
+      "ids": [],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Список маршрутов",
+      "status": 200
+    },
+    {
+      "id": "create-route",
+      "verb": "POST",
+      "path": "/router/routes",
+      "ids": [],
+      "query": [],
+      "body": [
+        "actions",
+        "filter",
+        "expression",
+        "description",
+        "is_active",
+        "priority"
+      ],
+      "required": [
+        "actions"
+      ],
+      "flags": [],
+      "switches": [
+        "is_active"
+      ],
+      "summary": "Создать маршрут",
+      "status": 201
+    },
+    {
+      "id": "get-route",
+      "verb": "GET",
+      "path": "/router/routes/{route_id}",
+      "ids": [
+        "route_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Один маршрут",
+      "status": 200
+    },
+    {
+      "id": "update-route",
+      "verb": "PUT",
+      "path": "/router/routes/{route_id}",
+      "ids": [
+        "route_id"
+      ],
+      "query": [],
+      "body": [
+        "description",
+        "filter",
+        "expression",
+        "actions",
+        "is_active",
+        "priority"
+      ],
+      "required": [],
+      "flags": [],
+      "switches": [
+        "is_active"
+      ],
+      "summary": "Изменить маршрут",
+      "status": 200
+    },
+    {
+      "id": "delete-route",
+      "verb": "DELETE",
+      "path": "/router/routes/{route_id}",
+      "ids": [
+        "route_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Удалить маршрут",
+      "status": 204
+    },
+    {
+      "id": "rekey-route",
+      "verb": "POST",
+      "path": "/router/routes/{route_id}/rekey",
+      "ids": [
+        "route_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Перевыпустить ключ подписи",
+      "status": 200
+    },
+    {
+      "id": "reorder-routes",
+      "verb": "POST",
+      "path": "/router/routes/reorder",
+      "ids": [],
+      "query": [],
+      "body": [
+        "order"
+      ],
+      "required": [
+        "order"
+      ],
+      "flags": [],
+      "switches": [],
+      "summary": "Изменить порядок маршрутов",
+      "status": 200
+    },
+    {
+      "id": "list-messages",
+      "verb": "GET",
+      "path": "/router/messages",
+      "ids": [],
+      "query": [
+        "route_id",
+        "recipient",
+        "since",
+        "until",
+        "limit",
+        "offset"
+      ],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Сохранённые письма",
+      "status": 200
+    },
+    {
+      "id": "get-message",
+      "verb": "GET",
+      "path": "/router/messages/{message_id}",
+      "ids": [
+        "message_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Одно письмо",
+      "status": 200
+    },
+    {
+      "id": "delete-message",
+      "verb": "DELETE",
+      "path": "/router/messages/{message_id}",
+      "ids": [
+        "message_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Удалить письмо",
+      "status": 204
+    },
+    {
+      "id": "get-attachment",
+      "verb": "GET",
+      "path": "/router/messages/{message_id}/attachments/{attachment_id}",
+      "ids": [
+        "message_id",
+        "attachment_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Вложение письма",
+      "status": 200
+    },
+    {
+      "id": "list-deliveries",
+      "verb": "GET",
+      "path": "/router/deliveries",
+      "ids": [],
+      "query": [
+        "route_id",
+        "status",
+        "recipient",
+        "since",
+        "until",
+        "limit",
+        "offset"
+      ],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Журнал доставок webhook",
+      "status": 200
+    },
+    {
+      "id": "get-delivery",
+      "verb": "GET",
+      "path": "/router/deliveries/{delivery_id}",
+      "ids": [
+        "delivery_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Одна доставка",
+      "status": 200
+    },
+    {
+      "id": "get-router-settings",
+      "verb": "GET",
+      "path": "/router/settings",
+      "ids": [],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Настройки обработки",
+      "status": 200
+    },
+    {
+      "id": "update-router-settings",
+      "verb": "PUT",
+      "path": "/router/settings",
+      "ids": [],
+      "query": [],
+      "body": [
+        "pass_autoreply",
+        "pass_list_mail"
+      ],
+      "required": [],
+      "flags": [],
+      "switches": [
+        "pass_autoreply",
+        "pass_list_mail"
+      ],
+      "summary": "Изменить настройки",
+      "status": 200
+    },
+    {
+      "id": "optimize-image",
+      "verb": "POST",
+      "path": "/images/optimize",
+      "ids": [],
+      "query": [
+        "response"
+      ],
+      "body": [
+        "image",
+        "resize",
+        "max_width",
+        "lossy"
+      ],
+      "required": [],
+      "flags": [],
+      "switches": [
+        "resize",
+        "lossy"
+      ],
+      "summary": "Оптимизировать изображение",
+      "status": 200
+    },
+    {
+      "id": "sites-list",
+      "verb": "GET",
+      "path": "/sites",
+      "ids": [],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Список сайтов",
+      "status": 200
+    },
+    {
+      "id": "site-create",
+      "verb": "POST",
+      "path": "/sites",
+      "ids": [],
+      "query": [],
+      "body": [
+        "url",
+        "name"
+      ],
+      "required": [
+        "url"
+      ],
+      "flags": [],
+      "switches": [],
+      "summary": "Подключить сайт",
+      "status": 201
+    },
+    {
+      "id": "site-get",
+      "verb": "GET",
+      "path": "/sites/{site_id}",
+      "ids": [
+        "site_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Один сайт",
+      "status": 200
+    },
+    {
+      "id": "site-update",
+      "verb": "PUT",
+      "path": "/sites/{site_id}",
+      "ids": [
+        "site_id"
+      ],
+      "query": [],
+      "body": [
+        "name",
+        "isolation",
+        "cookie_domain",
+        "domains"
+      ],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Изменить сайт",
+      "status": 200
+    },
+    {
+      "id": "site-install",
+      "verb": "GET",
+      "path": "/sites/{site_id}/install",
+      "ids": [
+        "site_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Код установки и его состояние",
+      "status": 200
+    },
+    {
+      "id": "site-domains",
+      "verb": "GET",
+      "path": "/sites/{site_id}/domains",
+      "ids": [
+        "site_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Домены сайта",
+      "status": 200
+    },
+    {
+      "id": "site-domain-add",
+      "verb": "POST",
+      "path": "/sites/{site_id}/domains",
+      "ids": [
+        "site_id"
+      ],
+      "query": [],
+      "body": [
+        "domain"
+      ],
+      "required": [
+        "domain"
+      ],
+      "flags": [],
+      "switches": [],
+      "summary": "Добавить домен сайта",
+      "status": 201
+    },
+    {
+      "id": "site-domain-delete",
+      "verb": "DELETE",
+      "path": "/sites/{site_id}/domains/{domain}",
+      "ids": [
+        "site_id",
+        "domain"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Удалить домен сайта",
+      "status": 204
+    },
+    {
+      "id": "site-fields",
+      "verb": "GET",
+      "path": "/sites/{site_id}/fields",
+      "ids": [
+        "site_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Поля посетителя",
+      "status": 200
+    },
+    {
+      "id": "sites-plan",
+      "verb": "GET",
+      "path": "/sites/plan",
+      "ids": [],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Тариф и расход",
+      "status": 200
+    },
+    {
+      "id": "site-widgets",
+      "verb": "GET",
+      "path": "/sites/{site_id}/widgets",
+      "ids": [
+        "site_id"
+      ],
+      "query": [
+        "status",
+        "kind",
+        "search",
+        "limit",
+        "offset"
+      ],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Виджеты сайта",
+      "status": 200
+    },
+    {
+      "id": "widget-get",
+      "verb": "GET",
+      "path": "/sites/{site_id}/widgets/{widget_id}",
+      "ids": [
+        "site_id",
+        "widget_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Один виджет",
+      "status": 200
+    },
+    {
+      "id": "widget-enable",
+      "verb": "POST",
+      "path": "/sites/{site_id}/widgets/{widget_id}/enable",
+      "ids": [
+        "site_id",
+        "widget_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Включить виджет",
+      "status": 200
+    },
+    {
+      "id": "widget-disable",
+      "verb": "POST",
+      "path": "/sites/{site_id}/widgets/{widget_id}/disable",
+      "ids": [
+        "site_id",
+        "widget_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Выключить виджет",
+      "status": 200
+    },
+    {
+      "id": "site-stats",
+      "verb": "GET",
+      "path": "/sites/{site_id}/stats",
+      "ids": [
+        "site_id"
+      ],
+      "query": [
+        "period",
+        "widget_id"
+      ],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Статистика сайта",
+      "status": 200
+    },
+    {
+      "id": "site-stats-widgets",
+      "verb": "GET",
+      "path": "/sites/{site_id}/stats/widgets",
+      "ids": [
+        "site_id"
+      ],
+      "query": [
+        "from",
+        "to",
+        "search"
+      ],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Статистика по виджетам",
+      "status": 200
+    },
+    {
+      "id": "site-funnel",
+      "verb": "GET",
+      "path": "/sites/{site_id}/stats/funnel",
+      "ids": [
+        "site_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Воронка сайта",
+      "status": 200
+    },
+    {
+      "id": "site-tests",
+      "verb": "GET",
+      "path": "/sites/{site_id}/tests",
+      "ids": [
+        "site_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "A/B-тесты сайта",
+      "status": 200
+    },
+    {
+      "id": "site-tests-stats",
+      "verb": "GET",
+      "path": "/sites/{site_id}/tests/stats",
+      "ids": [
+        "site_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Итоги A/B-тестов",
+      "status": 200
+    },
+    {
+      "id": "site-leads",
+      "verb": "GET",
+      "path": "/sites/{site_id}/leads",
+      "ids": [
+        "site_id"
+      ],
+      "query": [
+        "widget_id",
+        "from",
+        "to",
+        "search",
+        "limit",
+        "offset",
+        "format"
+      ],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Заявки сайта",
+      "status": 200
+    },
+    {
+      "id": "lead-get",
+      "verb": "GET",
+      "path": "/sites/{site_id}/leads/{lead_id}",
+      "ids": [
+        "site_id",
+        "lead_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Одна заявка",
+      "status": 200
+    },
+    {
+      "id": "lead-retry",
+      "verb": "POST",
+      "path": "/sites/{site_id}/leads/{lead_id}/retry",
+      "ids": [
+        "site_id",
+        "lead_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Повторить доставку заявки",
+      "status": 200
+    },
+    {
+      "id": "site-visitors",
+      "verb": "GET",
+      "path": "/sites/{site_id}/visitors",
+      "ids": [
+        "site_id"
+      ],
+      "query": [
+        "search",
+        "order",
+        "asc",
+        "limit",
+        "offset",
+        "format"
+      ],
+      "body": [],
+      "required": [],
+      "flags": [
+        "asc"
+      ],
+      "switches": [],
+      "summary": "Посетители сайта",
+      "status": 200
+    },
+    {
+      "id": "visitor-get",
+      "verb": "GET",
+      "path": "/sites/{site_id}/visitors/{visitor_id}",
+      "ids": [
+        "site_id",
+        "visitor_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Карточка посетителя",
+      "status": 200
+    },
+    {
+      "id": "visitor-leads",
+      "verb": "GET",
+      "path": "/sites/{site_id}/visitors/{visitor_id}/leads",
+      "ids": [
+        "site_id",
+        "visitor_id"
+      ],
+      "query": [
+        "limit",
+        "offset"
+      ],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Заявки посетителя",
+      "status": 200
+    },
+    {
+      "id": "site-webhooks",
+      "verb": "GET",
+      "path": "/sites/{site_id}/webhooks",
+      "ids": [
+        "site_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Вебхуки на заявку",
+      "status": 200
+    },
+    {
+      "id": "site-webhook-create",
+      "verb": "POST",
+      "path": "/sites/{site_id}/webhooks",
+      "ids": [
+        "site_id"
+      ],
+      "query": [],
+      "body": [
+        "url",
+        "widget_id"
+      ],
+      "required": [
+        "url",
+        "widget_id"
+      ],
+      "flags": [],
+      "switches": [],
+      "summary": "Поставить вебхук на заявку",
+      "status": 200
+    },
+    {
+      "id": "site-webhook-delete",
+      "verb": "DELETE",
+      "path": "/sites/{site_id}/webhooks/{webhook_id}",
+      "ids": [
+        "site_id",
+        "webhook_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Снять вебхук",
+      "status": 204
+    },
+    {
+      "id": "site-feeds",
+      "verb": "GET",
+      "path": "/sites/{site_id}/feeds",
+      "ids": [
+        "site_id"
+      ],
+      "query": [
+        "order"
+      ],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Товарные каталоги",
+      "status": 200
+    },
+    {
+      "id": "feed-create",
+      "verb": "POST",
+      "path": "/sites/{site_id}/feeds",
+      "ids": [
+        "site_id"
+      ],
+      "query": [],
+      "body": [
+        "url"
+      ],
+      "required": [
+        "url"
+      ],
+      "flags": [],
+      "switches": [],
+      "summary": "Подключить каталог",
+      "status": 201
+    },
+    {
+      "id": "feed-get",
+      "verb": "GET",
+      "path": "/sites/{site_id}/feeds/{feed_id}",
+      "ids": [
+        "site_id",
+        "feed_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Один каталог",
+      "status": 200
+    },
+    {
+      "id": "feed-update",
+      "verb": "PUT",
+      "path": "/sites/{site_id}/feeds/{feed_id}",
+      "ids": [
+        "site_id",
+        "feed_id"
+      ],
+      "query": [],
+      "body": [
+        "originDomain",
+        "shop_category_id",
+        "currency_code",
+        "price_number_format",
+        "sales_rate_period",
+        "abandoned_period",
+        "yml_load_period"
+      ],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Изменить каталог",
+      "status": 200
+    },
+    {
+      "id": "feed-delete",
+      "verb": "DELETE",
+      "path": "/sites/{site_id}/feeds/{feed_id}",
+      "ids": [
+        "site_id",
+        "feed_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Отключить каталог",
+      "status": 204
+    },
+    {
+      "id": "feed-items",
+      "verb": "GET",
+      "path": "/sites/{site_id}/feeds/{feed_id}/items",
+      "ids": [
+        "site_id",
+        "feed_id"
+      ],
+      "query": [
+        "limit",
+        "search"
+      ],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Ассортимент каталога",
+      "status": 200
+    },
+    {
+      "id": "site-events",
+      "verb": "GET",
+      "path": "/sites/{site_id}/events",
+      "ids": [
+        "site_id"
+      ],
+      "query": [],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "События сайта",
+      "status": 200
+    },
+    {
+      "id": "site-events-log",
+      "verb": "GET",
+      "path": "/sites/{site_id}/events/log",
+      "ids": [
+        "site_id"
+      ],
+      "query": [
+        "limit",
+        "days",
+        "operation",
+        "endpointId"
+      ],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Журнал событий",
+      "status": 200
+    },
+    {
+      "id": "site-push",
+      "verb": "GET",
+      "path": "/sites/{site_id}/push",
+      "ids": [
+        "site_id"
+      ],
+      "query": [
+        "period"
+      ],
+      "body": [],
+      "required": [],
+      "flags": [],
+      "switches": [],
+      "summary": "Веб-пуш сайта",
+      "status": 200
+    }
+  ]
+}
